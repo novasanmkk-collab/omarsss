@@ -1,0 +1,16 @@
+[100_SKINS]
+user100_01:passA1B2
+user100_02:passC3D4
+user100_03:passE5F6
+
+[200_SKINS]
+user200_01:passG7H8
+user200_02:passI9J0
+
+[300_SKINS]
+user300_01:passK1L2
+user300_02:passM3N4
+
+[1000_SKINS]
+user1000_01:passO5P6
+user1000_02:passQ7R8

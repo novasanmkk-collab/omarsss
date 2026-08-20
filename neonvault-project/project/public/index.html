@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NeonVault — طلب باقة</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<!-- inline SVG defs (gradient reused by the loader ring) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29f5ff" />
+      <stop offset="100%" stop-color="#8a4dff" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app-shell">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span data-i18n="brand">نيون فولت</span>
+    </div>
+    <div class="lang-toggle">
+      <button type="button" data-lang="ar" data-i18n="lang_ar">عربي</button>
+      <button type="button" data-lang="en" data-i18n="lang_en">EN</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 1: order form ========== -->
+  <section class="screen screen-enter" id="screen-order">
+    <div class="glass-card">
+      <p class="card-eyebrow" data-i18n="order_eyebrow">طلب جديد</p>
+      <h1 class="card-title" data-i18n="order_title">اطلب باقتك الآن</h1>
+      <p class="card-sub" data-i18n="order_sub">
+        املأ البيانات التالية وسيتم مراجعة طلبك من فريقنا خلال لحظات.
+      </p>
+
+      <form id="order-form" novalidate>
+        <div class="field">
+          <input type="text" id="order-number" name="orderNumber" placeholder=" " autocomplete="off" />
+          <label for="order-number" data-i18n="label_order_number">رقم الطلب</label>
+        </div>
+
+        <div class="field">
+          <p class="card-eyebrow" style="margin-bottom:10px" data-i18n="label_package">اختر الباقة</p>
+          <div class="package-grid" id="package-grid" role="radiogroup">
+            <label class="package-chip" data-value="100">
+              <input type="radio" name="package" value="100" />
+              <span class="chip-num">100</span>
+              <span class="chip-label" data-i18n="pkg_100">100 سكن</span>
+            </label>
+            <label class="package-chip" data-value="200">
+              <input type="radio" name="package" value="200" />
+              <span class="chip-num">200</span>
+              <span class="chip-label" data-i18n="pkg_200">200 سكن</span>
+            </label>
+            <label class="package-chip" data-value="300">
+              <input type="radio" name="package" value="300" />
+              <span class="chip-num">300</span>
+              <span class="chip-label" data-i18n="pkg_300">300 سكن</span>
+            </label>
+            <label class="package-chip" data-value="1000">
+              <input type="radio" name="package" value="1000" />
+              <span class="chip-num">1000</span>
+              <span class="chip-label" data-i18n="pkg_1000">1000 سكن</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <input type="text" id="contact" name="contact" placeholder=" " autocomplete="off" />
+          <label for="contact" data-i18n="label_contact">رقم التواصل أو البريد الإلكتروني</label>
+        </div>
+
+        <p class="error-text" id="form-error"></p>
+
+        <button type="submit" class="btn" id="submit-btn">
+          <span data-i18n="submit_btn">إرسال الطلب</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== SCREEN 2: waiting ========== -->
+  <section class="screen" id="screen-wait" hidden>
+    <div class="glass-card wait-wrap">
+      <div class="loader-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="track" cx="50" cy="50" r="42"></circle>
+          <circle class="arc" cx="50" cy="50" r="42"></circle>
+        </svg>
+      </div>
+      <p class="wait-text">
+        <span class="pulse-dot"></span><span data-i18n="wait_text">تم الإرسال.. بانتظار الرد</span> ⏳
+      </p>
+      <p class="wait-sub" data-i18n="wait_sub">
+        سيتم تحديث الصفحة تلقائيًا فور اتخاذ القرار، لا داعي لإعادة التحميل.
+      </p>
+      <p class="card-sub" style="margin:14px 0 0">
+        <span data-i18n="wait_order_label">رقم الطلب</span>:
+        <strong id="wait-order-number" style="color:var(--neon-cyan)"></strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== SCREEN 3: result ========== -->
+  <section class="screen" id="screen-result" hidden>
+    <div class="glass-card" style="text-align:center">
+      <div id="result-icon" class="result-icon">✅</div>
+      <h1 class="card-title" id="result-title" data-i18n="approved_title">تم قبول طلبك</h1>
+      <p class="card-sub" id="result-sub" data-i18n="approved_sub">إليك بيانات حسابك، احتفظ بها في مكان آمن.</p>
+
+      <div class="account-card" id="account-card" hidden>
+        <div class="account-row">
+          <span class="k" data-i18n="account_username">اسم المستخدم</span>
+          <span class="v" id="acc-username">—</span>
+        </div>
+        <div class="account-row">
+          <span class="k" data-i18n="account_password">كلمة المرور</span>
+          <span class="v" id="acc-password">—</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn copy-btn" id="copy-btn" hidden>
+        <span data-i18n="copy_btn">نسخ البيانات</span>
+      </button>
+
+      <button type="button" class="btn btn-ghost" id="new-order-btn" style="margin-top:12px">
+        <span data-i18n="new_order_btn">إرسال طلب جديد</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    <span data-i18n="brand">نيون فولت</span> · <span data-i18n="footer_note">جميع الحقوق محفوظة</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast-host"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

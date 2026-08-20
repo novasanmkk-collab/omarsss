@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NeonVault — لوحة التحكم</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29f5ff" />
+      <stop offset="100%" stop-color="#8a4dff" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app-shell">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span data-i18n="brand">نيون فولت</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px">
+      <button type="button" class="btn btn-ghost" id="logout-btn" style="width:auto; padding:9px 18px" hidden>
+        <span data-i18n="logout_btn">تسجيل الخروج</span>
+      </button>
+      <div class="lang-toggle">
+        <button type="button" data-lang="ar" data-i18n="lang_ar">عربي</button>
+        <button type="button" data-lang="en" data-i18n="lang_en">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== LOGIN ========== -->
+  <section class="login-shell" id="screen-login">
+    <div class="glass-card screen-enter" style="max-width:420px">
+      <p class="card-eyebrow" data-i18n="admin_login_eyebrow">دخول مصرّح</p>
+      <h1 class="card-title" data-i18n="admin_login_title">لوحة تحكم الأدمن</h1>
+      <p class="card-sub" data-i18n="admin_login_sub">أدخل كلمة المرور للوصول إلى لوحة الطلبات.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <input type="password" id="admin-password" placeholder=" " autocomplete="current-password" />
+          <label for="admin-password" data-i18n="label_password">كلمة المرور</label>
+        </div>
+        <p class="error-text" id="login-error"></p>
+        <button type="submit" class="btn" id="login-btn">
+          <span data-i18n="login_btn">دخول</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== BOARD ========== -->
+  <section class="admin-shell" id="screen-board" hidden>
+    <div class="admin-header">
+      <div class="stat-strip" id="stock-strip"></div>
+    </div>
+
+    <div class="board">
+      <div class="board-col">
+        <h3><span data-i18n="col_pending">قيد الانتظار</span> <span class="count" id="count-pending">0</span></h3>
+        <div id="col-pending"></div>
+      </div>
+      <div class="board-col">
+        <h3><span data-i18n="col_approved">مقبولة</span> <span class="count" id="count-approved">0</span></h3>
+        <div id="col-approved"></div>
+      </div>
+      <div class="board-col">
+        <h3><span data-i18n="col_rejected">مرفوضة</span> <span class="count" id="count-rejected">0</span></h3>
+        <div id="col-rejected"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast-host"></div>
+
+<!-- order card template -->
+<template id="order-card-tpl">
+  <div class="order-card">
+    <div class="row1">
+      <span class="order-no"></span>
+      <span class="time"></span>
+    </div>
+    <div class="contact"></div>
+    <div class="pkg-badge-row"></div>
+    <div class="actions"></div>
+  </div>
+</template>
+
+<script src="js/i18n.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
